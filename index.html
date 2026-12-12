@@ -1794,7 +1794,7 @@ function play(){var dur=8000,t0=performance.now();nd.style.opacity=1;
  (function step(now){var d=Math.min(1,(now-t0)/dur);d=1-Math.pow(1-d,1.5);var rem=d*T,i=0;
   for(;i<ps.length;i++){if(rem>=L[i]){ps[i].style.strokeDashoffset=0;rem-=L[i]}else break}
   if(i<ps.length){ps[i].style.strokeDashoffset=L[i]-rem;var pt=ps[i].getPointAtLength(rem),m=ps[i].getScreenCTM(),c=box.getBoundingClientRect();
-   nd.style.left=(m.a*pt.x+m.c*pt.y+m.e-c.left)+'px';nd.style.top=(m.b*pt.x+m.d*pt.y+m.f-c.top)+'px';requestAnimationFrame(step)}
+   nd.style.left='0px';nd.style.top='0px';nd.style.transform='translate3d('+(m.a*pt.x+m.c*pt.y+m.e-c.left).toFixed(1)+'px,'+(m.b*pt.x+m.d*pt.y+m.f-c.top).toFixed(1)+'px,0)';requestAnimationFrame(step)}
   else done()})(t0)}
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(play,250)}},{threshold:.35}).observe(box);})();
 </script>
