@@ -844,6 +844,16 @@ nav.menu a{white-space:nowrap;}
 
 /* ===== TELEFON HIZ: ambiyans toz parcaciklari telefonda kapali (12 Aralik 2026) ===== */
 @media(max-width:860px){#galeri .amb-dust,#cover-up .amb-dust,#galeri .amb-word,#cover-up .amb-word{display:none!important;}}
+
+/* ===== ILETISIM SIMGELERI: uzerine gelince igneyle yeniden cizilir (12 Aralik 2026) ===== */
+.social-row a{position:relative;overflow:visible;}
+.social-row a svg *{stroke-dasharray:1;stroke-dashoffset:0;}
+.social-row a:hover svg *,.social-row a:focus-visible svg *,.social-row a.sr-draw svg *{animation:srDraw 1.1s ease forwards;}
+@keyframes srDraw{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+.social-row .sr-needle{position:absolute;top:50%;left:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #c084fc;opacity:0;pointer-events:none;z-index:2;}
+.social-row a:hover .sr-needle,.social-row a:focus-visible .sr-needle,.social-row a.sr-draw .sr-needle{animation:srNeedle 1.1s ease forwards;}
+@keyframes srNeedle{0%{opacity:1;transform:translate(-11px,-11px)}25%{transform:translate(10px,-10px)}50%{transform:translate(10px,10px)}75%{transform:translate(-10px,8px)}100%{opacity:0;transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.social-row a svg *,.social-row .sr-needle{animation:none!important;}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I book?", "acceptedAnswer": {"@type": "Answer", "text": "Fill in the booking form on this page or email booking@yasrtattoo.com. We'll get back to you to set up a time at the studio, where we'll talk through your idea and plan your tattoo."}}, {"@type": "Question", "name": "Do you take walk-ins?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, walk-ins are welcome. Booking ahead is always a good idea, though, so we can prepare for your visit and give you the best possible experience."}}, {"@type": "Question", "name": "Do you require a deposit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a deposit is required to secure your appointment. We'll share all the details when we confirm your date."}}, {"@type": "Question", "name": "When are appointments available?", "acceptedAnswer": {"@type": "Answer", "text": "Appointments are scheduled from 12:00 PM onward."}}, {"@type": "Question", "name": "Is the custom design free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your custom design is included at no extra cost. You only pay for the tattoo itself."}}, {"@type": "Question", "name": "Can you copy a tattoo I found online?", "acceptedAnswer": {"@type": "Answer", "text": "Every piece is drawn just for you. Bring your references and ideas, and we'll use them as inspiration to create something that's truly yours."}}, {"@type": "Question", "name": "Can you cover up an old tattoo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Cover-Up is one of YASR's specialties. Stop by the studio so we can see your old tattoo and plan the best design to cover it."}}, {"@type": "Question", "name": "Do you do lettering?", "acceptedAnswer": {"@type": "Answer", "text": "YASR creates lettering as part of a custom design, where the text is built into the artwork itself. For standalone script pieces, our studio has a talented lettering artist we're happy to connect you with."}}, {"@type": "Question", "name": "How is the price set?", "acceptedAnswer": {"@type": "Answer", "text": "Price depends on size, detail, placement and the number of sessions. You'll get a clear quote once we've talked through your idea."}}, {"@type": "Question", "name": "How do I take care of my new tattoo?", "acceptedAnswer": {"@type": "Answer", "text": "After your session, we walk you through aftercare and give you clear care instructions. If anything comes up while it heals, just reach out."}}]}</script>
 </head>
@@ -1023,9 +1033,9 @@ nav.menu a{white-space:nowrap;}
           </div>
         </div>
         <div class="social-row">
-          <a href="https://www.instagram.com/yasr.tattoo/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
-          <a href="https://www.facebook.com/yasar.tokyay.9/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
-          <a href="mailto:booking@yasrtattoo.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+          <a href="https://www.instagram.com/yasr.tattoo/" target="_blank" rel="noopener" aria-label="Instagram"><span class="sr-needle" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5" pathLength="1"/><circle cx="12" cy="12" r="4" pathLength="1"/><circle cx="17.2" cy="6.8" r="1" pathLength="1"/></svg></a>
+          <a href="https://www.facebook.com/yasar.tokyay.9/" target="_blank" rel="noopener" aria-label="Facebook"><span class="sr-needle" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" pathLength="1"/></svg></a>
+          <a href="mailto:booking@yasrtattoo.com" aria-label="Email"><span class="sr-needle" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2" pathLength="1"/><path d="m3 7 9 6 9-6" pathLength="1"/></svg></a>
         </div>
       </div>
       <div class="reveal contact-panel">
@@ -1840,7 +1850,7 @@ if(mob){var hero=document.querySelector('.hero');if(!hero)return;var hc=document
  hc.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3';if(getComputedStyle(hero).position==='static')hero.style.position='relative';hero.appendChild(hc);
  var hg=hc.getContext('2d'),HW,HH,HF=[],hvis=true,hraf=0,hl=performance.now();
  function hs(){HW=hc.width=Math.round(hero.clientWidth*dpr);HH=hc.height=Math.round(hero.clientHeight*dpr);}hs();addEventListener('resize',hs);
- for(var hi=0;hi<45;hi++)HF.push({x:Math.random()*HW,y:Math.random()*HH,r:(Math.random()*2+.8)*dpr,v:(Math.random()*.7+.45)*dpr,a:Math.random()*6.28,s:Math.random()*.6+.2});
+ for(var hi=0;hi<95;hi++)HF.push({x:Math.random()*HW,y:Math.random()*HH,r:(Math.random()*2.3+.8)*dpr,v:(Math.random()*.7+.45)*dpr,a:Math.random()*6.28,s:Math.random()*.6+.2});
  function hloop(t){if(!hvis){hraf=0;return}var dt=Math.min(2.5,(t-hl)/16.7);hl=t;hg.clearRect(0,0,HW,HH);hg.fillStyle='#fff';
   for(var i=0;i<HF.length;i++){var f=HF[i];f.a+=.02*dt;f.y+=f.v*dt*(1+f.r/(3*dpr));f.x+=Math.sin(f.a)*f.s*dpr*dt;if(f.y>HH+5){f.y=-5;f.x=Math.random()*HW;}
    hg.globalAlpha=.55+.4*(f.r/(3*dpr));hg.beginPath();hg.arc(f.x,f.y,f.r,0,6.283);hg.fill();}hg.globalAlpha=1;hraf=requestAnimationFrame(hloop);}
@@ -1911,6 +1921,11 @@ function frame(now){var dt=Math.min(2.5,(now-last)/16.7);last=now;
 requestAnimationFrame(frame);
 addEventListener('resize',function(){place();});
 })();
+</script>
+<script>
+/* Telefonda (dokunmatik) simgeler bolum ekrana gelince bir kez sirayla igneyle cizilir */
+(function(){var row=document.querySelector('.social-row');if(!row||matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();[].forEach.call(row.querySelectorAll('a'),function(a,i){setTimeout(function(){a.classList.add('sr-draw');},i*450);});},{threshold:.6}).observe(row);})();
 </script>
 </body>
 </html>
