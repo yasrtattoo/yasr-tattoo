@@ -859,7 +859,7 @@ nav.menu a{white-space:nowrap;}
 @media(max-width:860px){#galeri .cf-ref{display:none!important;}}
 
 /* ===== NOEL: kizakli Noel Baba gecisi + can butonu (1 Aralik - 2 Ocak) ===== */
-.xmas-sleigh{position:absolute;left:0;top:14%;width:340px;aspect-ratio:720/318;z-index:4;pointer-events:none;opacity:0;will-change:transform;}.xmas-sleigh.go{animation:sleighFly 9s cubic-bezier(.45,.05,.55,.95) forwards;}.xmas-sleigh .xs-in{position:absolute;inset:0;animation:sleighBob 1.1s ease-in-out infinite alternate;}.xmas-sleigh img{display:block;width:100%;height:100%;filter:drop-shadow(0 0 10px rgba(192,132,252,.55));}.xmas-sleigh::before{content:"";position:absolute;right:88%;top:52%;width:300px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,rgba(233,213,255,.18) 35%,rgba(255,240,200,.9));filter:blur(1.5px);}.xmas-sleigh::after{content:"";position:absolute;right:92%;top:38%;width:240px;height:40%;background:radial-gradient(circle,#fff 0 1.5px,transparent 2.5px) 0 0/46px 22px,radial-gradient(circle,#f5d27a 0 1.2px,transparent 2px) 20px 11px/38px 26px;-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000);animation:sleighSpark .5s steps(2) infinite;}@keyframes sleighBob{from{transform:translate3d(0,-5px,0) rotate(-1deg)}to{transform:translate3d(0,5px,0) rotate(1deg)}}@keyframes sleighSpark{50%{opacity:.35}}@keyframes sleighFly{0%{opacity:0;transform:translate3d(-360px,70px,0) rotate(-5deg)}7%{opacity:1}50%{transform:translate3d(calc(50vw - 170px),-10px,0) rotate(-2deg)}93%{opacity:1}100%{opacity:0;transform:translate3d(calc(100vw + 80px),40px,0) rotate(3deg)}}@media(max-width:860px){.xmas-sleigh{width:200px;top:10%}.xmas-sleigh img{filter:none}.xmas-sleigh::before{width:170px}.xmas-sleigh::after{width:140px}@keyframes sleighFly{0%{opacity:0;transform:translate3d(-220px,50px,0) rotate(-5deg)}7%{opacity:1}50%{transform:translate3d(calc(50vw - 100px),-6px,0) rotate(-2deg)}93%{opacity:1}100%{opacity:0;transform:translate3d(calc(100vw + 40px),30px,0) rotate(3deg)}}}
+.xmas-sleigh{position:fixed;left:0;top:0;width:340px;aspect-ratio:720/318;z-index:120;pointer-events:none;opacity:0;will-change:transform;}.xmas-sleigh.go{animation:sleighA 9s cubic-bezier(.45,.05,.55,.95) forwards;}.xmas-sleigh.back{animation:sleighB 10s cubic-bezier(.42,0,.6,1) forwards;}.xmas-sleigh .xs-in{position:absolute;inset:0;animation:sleighBob 1.1s ease-in-out infinite alternate;}.xmas-sleigh img{display:block;width:100%;height:100%;filter:drop-shadow(0 0 10px rgba(192,132,252,.55));}.xmas-sleigh.back img{transform:scaleX(-1);}.xmas-sleigh::before{content:"";position:absolute;right:88%;top:52%;width:300px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,rgba(233,213,255,.18) 35%,rgba(255,240,200,.9));filter:blur(1.5px);}.xmas-sleigh::after{content:"";position:absolute;right:92%;top:38%;width:240px;height:40%;background:radial-gradient(circle,#fff 0 1.5px,transparent 2.5px) 0 0/46px 22px,radial-gradient(circle,#f5d27a 0 1.2px,transparent 2px) 20px 11px/38px 26px;-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000);animation:sleighSpark .5s steps(2) infinite;}.xmas-sleigh.back::before{right:auto;left:88%;background:linear-gradient(270deg,transparent,rgba(233,213,255,.18) 35%,rgba(255,240,200,.9));}.xmas-sleigh.back::after{right:auto;left:92%;-webkit-mask:linear-gradient(270deg,transparent,#000);mask:linear-gradient(270deg,transparent,#000);}@keyframes sleighBob{from{transform:translate3d(0,-5px,0) rotate(-1deg)}to{transform:translate3d(0,5px,0) rotate(1deg)}}@keyframes sleighSpark{50%{opacity:.35}}@keyframes sleighA{0%{opacity:0;transform:translate3d(-360px,22vh,0) rotate(-5deg)}7%{opacity:1}50%{transform:translate3d(calc(50vw - 170px),11vh,0) rotate(-2deg)}93%{opacity:1}100%{opacity:0;transform:translate3d(calc(100vw + 80px),14vh,0) rotate(3deg)}}@keyframes sleighB{0%{opacity:0;transform:translate3d(calc(100vw + 40px),16vh,0) rotate(-12deg)}6%{opacity:1}50%{transform:translate3d(calc(50vw - 170px),52vh,0) rotate(-10deg)}94%{opacity:1}100%{opacity:0;transform:translate3d(-380px,calc(100vh + 20px),0) rotate(-12deg)}}@media(max-width:860px){.xmas-sleigh{width:200px}.xmas-sleigh img{filter:none}.xmas-sleigh::before{width:170px}.xmas-sleigh::after{width:140px}@keyframes sleighA{0%{opacity:0;transform:translate3d(-220px,16vh,0) rotate(-5deg)}7%{opacity:1}50%{transform:translate3d(calc(50vw - 100px),9vh,0) rotate(-2deg)}93%{opacity:1}100%{opacity:0;transform:translate3d(calc(100vw + 40px),12vh,0) rotate(3deg)}}@keyframes sleighB{0%{opacity:0;transform:translate3d(calc(100vw + 30px),14vh,0) rotate(-14deg)}6%{opacity:1}50%{transform:translate3d(calc(50vw - 100px),50vh,0) rotate(-12deg)}94%{opacity:1}100%{opacity:0;transform:translate3d(-230px,calc(100vh + 10px),0) rotate(-14deg)}}}
 .xmas-bell{position:fixed;left:16px;bottom:16px;z-index:160;width:48px;height:48px;border-radius:50%;border:1px solid rgba(192,132,252,.55);background:rgba(20,10,35,.88);color:#f5e8ff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 14px rgba(176,38,255,.45);transition:transform .2s,box-shadow .2s;}
 .xmas-bell:hover{transform:scale(1.08);box-shadow:0 0 22px rgba(176,38,255,.75);}
 .xmas-bell svg{width:22px;height:22px;transform-origin:50% 8%;}
@@ -1963,22 +1963,38 @@ new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconne
 <script>
 /* NOEL: kizak gecisi (girisde bir kez) + can butonu (sadece basinca ses) — 1 Aralik - 2 Ocak */
 (function(){var d=new Date(),m=d.getMonth(),day=d.getDate();if(!(m===11||(m===0&&day<=2)))return;
-var hero=document.querySelector('.hero');
-if(hero&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,flying=false,ctx=null,jT=null;
+function AC(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){ctx=null}return ctx;}
+var mbG=null;
+function mbTone(t,f,v,dec){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dec);o.connect(g);g.connect(mbG);o.start(t);o.stop(t+dec+.05);}
+function musicBox(t,f,v){mbTone(t,f,v,1.6);mbTone(t,f*2,v*.25,.7);mbTone(t,f*3.98,v*.08,.35);}
+var JE=659.3,JG=784,JC=523.3,JD=587.3,JF=698.5,JB=[[JE,1],[JE,1],[JE,2],[JE,1],[JE,1],[JE,2],[JE,1],[JG,1],[JC,1.5],[JD,.5],[JE,4],[JF,1],[JF,1],[JF,1.5],[JF,.5],[JF,1],[JE,1],[JE,1],[JE,.5],[JE,.5],[JE,1],[JD,1],[JD,1],[JE,1],[JD,2],[JG,2]];
+/* Noel Baba ucarken muzik kutusu Jingle Bells (kamu mali, 1857) dongude calar */
+function sleighSound(){if(!flying||!AC())return;if(ctx.state==='suspended')ctx.resume();if(jT)return;
+ mbG=ctx.createGain();mbG.gain.value=1;mbG.connect(ctx.destination);
+ var pass=function(){if(!flying){return;}if(ctx.state!=='running'||document.hidden){jT=setTimeout(pass,400);return;}
+  var t=ctx.currentTime+.06,t0=t;JB.forEach(function(x){musicBox(t,x[0]*2,.08);t+=x[1]*.22;});jT=setTimeout(pass,(t-t0+.44)*1000);};
+ jT=setTimeout(pass,0);}
+function sleighStop(){flying=false;if(jT){clearTimeout(jT);jT=null;}if(mbG&&ctx){mbG.gain.setTargetAtTime(0,ctx.currentTime,.25);}}
+if(!RM){
  var sl=document.createElement('div');sl.className='xmas-sleigh';sl.setAttribute('aria-hidden','true');
  sl.innerHTML='<div class="xs-in"><img src="noel-kizak.webp" alt="" width="720" height="318" decoding="async"></div>';
- if(getComputedStyle(hero).position==='static')hero.style.position='relative';hero.appendChild(sl);
- var sImg=sl.querySelector('img'),sGo=function(){setTimeout(function(){sl.classList.add('go');},1800);};if(sImg.complete)sGo();else{sImg.onload=sGo;sImg.onerror=function(){sl.remove();};}sl.addEventListener('animationend',function(){sl.remove();});
+ document.body.appendChild(sl);
+ var sImg=sl.querySelector('img'),sGo=function(){setTimeout(function(){flying=true;sl.classList.add('go');sleighSound();},1800);};
+ if(sImg.complete)sGo();else{sImg.onload=sGo;sImg.onerror=function(){sl.remove();};}
+ sl.addEventListener('animationend',function(e){if(e.target!==sl)return;if(sl.classList.contains('go')){sl.classList.remove('go');void sl.offsetWidth;sl.classList.add('back');}
+  else{sleighStop();sl.remove();}});
+ ['pointerdown','keydown','touchend'].forEach(function(ev){addEventListener(ev,function un(){sleighSound();if(!flying)removeEventListener(ev,un,true);},{capture:true,passive:true});});
 }
 /* can butonu */
 var b=document.createElement('button');b.type='button';b.className='xmas-bell';b.setAttribute('aria-label','Play holiday bells');b.title='Happy Holidays!';
 b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M12 3v2"/></svg>';
-document.body.appendChild(b);var ctx=null,playing=false;
+document.body.appendChild(b);var playing=false;
 function bell(t,f,v){var o,gn,parts=[[1,1],[2.76,.45],[5.4,.22],[8.9,.1]];parts.forEach(function(p){o=ctx.createOscillator();gn=ctx.createGain();o.type='sine';o.frequency.value=f*p[0];
  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v*p[1],t+.005);gn.gain.exponentialRampToValueAtTime(.0001,t+1.2/p[0]+.25);o.connect(gn);gn.connect(ctx.destination);o.start(t);o.stop(t+1.6);});}
-function jingle(t){var n=ctx.sampleRate*.08,buf=ctx.createBuffer(1,n,ctx.sampleRate),dd=buf.getChannelData(0);for(var i=0;i<n;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
- var src=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),gn=ctx.createGain();hp.type='highpass';hp.frequency.value=6000;gn.gain.value=.18;src.buffer=buf;src.connect(hp);hp.connect(gn);gn.connect(ctx.destination);src.start(t);}
-b.addEventListener('click',function(){if(playing)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+function jingle(t,v){var n=ctx.sampleRate*.08,buf=ctx.createBuffer(1,n,ctx.sampleRate),dd=buf.getChannelData(0);for(var i=0;i<n;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+ var src=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),gn=ctx.createGain();hp.type='highpass';hp.frequency.value=6000;gn.gain.value=v||.18;src.buffer=buf;src.connect(hp);hp.connect(gn);gn.connect(ctx.destination);src.start(t);}
+b.addEventListener('click',function(){if(playing)return;if(!AC())return;
  if(ctx.state==='suspended')ctx.resume();playing=true;b.classList.add('ring');
  var E=659.3,G=784,C=523.3,D=587.3,q=.24,t=ctx.currentTime+.05;
  var mel=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4]];
