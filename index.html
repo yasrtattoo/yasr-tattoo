@@ -356,6 +356,8 @@
     color:var(--off);font-family:'Work Sans';font-size:15px;padding:10px 0;outline:none;
   }
   .field textarea{resize:vertical;min-height:100px;}
+  .em-help{min-height:0;font-size:13px;color:var(--bone-dim);}.em-help{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:30px}.em-help .em-chip{font:inherit;font-size:13px;color:#f5e8ff;background:rgba(192,132,252,.14);border:1px solid rgba(192,132,252,.45);border-radius:999px;padding:4px 10px;cursor:pointer;min-height:30px}.em-help .em-chip:hover,.em-help .em-chip:focus-visible{background:rgba(192,132,252,.3);outline:none}.em-help .em-fix{color:#f5d27a}.em-help .em-fix b{color:#fff;text-decoration:underline;cursor:pointer;background:none;border:0;font:inherit;padding:0}.em-help .em-ok{color:var(--bone-dim)}.em-help .em-ok b{color:var(--off);font-weight:600}
+
   .field input:focus,.field textarea:focus{border-color:var(--brass);}
   .info-block div{display:flex;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);font-size:14px;}
   .info-block span:first-child{color:var(--bone-dim);}
@@ -1053,10 +1055,10 @@ nav.menu a{white-space:nowrap;}
       <div class="reveal contact-panel">
         <form id="bookingForm" action="https://formspree.io/f/xjyvreqj" method="POST" onsubmit="handleBookingSubmit(event)">
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;">
-          <div class="field"><label for="f-name" data-i18n="f_name_l">Full Name</label><input type="text" id="f-name" name="name" placeholder="Your full name" data-i18n-ph="f_name_ph" required></div>
-          <div class="field"><label for="f-phone" data-i18n="f_phone_l">Phone</label><input type="tel" id="f-phone" name="phone" placeholder="+1 555 555 5555"></div>
-          <div class="field"><label for="f-email" data-i18n="f_email_l">Email</label><input type="email" id="f-email" name="email" placeholder="you@example.com" required></div>
-          <div class="field"><label for="f-message" data-i18n="f_msg_l">Your Tattoo Idea</label><textarea id="f-message" name="message" placeholder="Style, size, body placement, and any references..." data-i18n-ph="f_msg_ph"></textarea></div>
+          <div class="field"><label for="f-name" data-i18n="f_name_l">Full Name</label><input type="text" id="f-name" name="name" placeholder="Your full name" data-i18n-ph="f_name_ph" required autocomplete="name" autocapitalize="words"></div>
+          <div class="field"><label for="f-phone" data-i18n="f_phone_l">Phone</label><input type="tel" id="f-phone" name="phone" placeholder="+1 555 555 5555" required autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="f-email" data-i18n="f_email_l">Email</label><input type="email" id="f-email" name="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="em-help"><div id="em-help" class="em-help" aria-live="polite"></div></div>
+          <div class="field"><label for="f-message" data-i18n="f_msg_l">Your Tattoo Idea</label><textarea id="f-message" name="message" placeholder="Style, size, body placement, and any references..." data-i18n-ph="f_msg_ph" required></textarea></div>
           <div class="idea-chips" id="ideaChips" role="group" aria-label="Quick style picks"><button type="button" data-v="Custom" data-i18n="chip_custom">Custom</button><button type="button" data-v="Cover-Up" data-i18n="chip_cover">Cover-Up</button><button type="button" data-v="Realism" data-i18n="chip_realism">Realism</button><button type="button" data-v="Color" data-i18n="chip_color">Color</button><button type="button" data-v="Black &amp; Grey" data-i18n="chip_bg">Black &amp; Grey</button></div>
           <p class="form-note" data-i18n="form_note">Your appointment request will be sent directly to our team.</p>
           <input type="hidden" name="language" id="f-language" value="English">
@@ -2001,6 +2003,55 @@ b.addEventListener('click',function(){if(playing)return;if(!AC())return;
  mel.forEach(function(n){bell(t,n[0],.12);t+=n[1]*q;});
  for(var j=0;j<20;j++)jingle(ctx.currentTime+.05+j*q*.92);
  setTimeout(function(){playing=false;b.classList.remove('ring');},(t-ctx.currentTime+.6)*1000);});
+})();
+</script>
+
+<script>
+/* E-POSTA YARDIMCISI: yazarken alan adi onerisi, yazim hatasi duzeltme, kime cevap verilecegini gosterme. Ek tik/onay yok. */
+(function(){
+var el=document.getElementById('f-email'),box=document.getElementById('em-help');if(!el||!box)return;
+var L={en:{dym:'Did you mean',reply:"We'll reply to",bad:'Please check your email address, it looks incomplete.'},
+ es:{dym:'¿Quisiste decir',reply:'Te responderemos a',bad:'Revisa tu correo electrónico, parece incompleto.'},
+ de:{dym:'Meintest du',reply:'Wir antworten an',bad:'Bitte prüfe deine E-Mail-Adresse, sie scheint unvollständig zu sein.'}};
+function tx(k){var l=(typeof currentLang!=='undefined'&&L[currentLang])?currentLang:'en';return L[l][k];}
+var POP=['gmail.com','yahoo.com','icloud.com','hotmail.com','outlook.com','aol.com','live.com','me.com','msn.com','comcast.net','att.net','verizon.net','sbcglobal.net','ymail.com','protonmail.com','proton.me','mail.com','gmx.de','gmx.net','web.de','t-online.de','hotmail.es','yahoo.es','outlook.es','army.mil','us.af.mil'];
+var SHOW=['gmail.com','yahoo.com','icloud.com','hotmail.com','outlook.com'];
+var TLD={con:'com',cmo:'com',cpm:'com',vom:'com',xom:'com',comm:'com',co:'com',cm:'com',om:'com',ocm:'com',nte:'net',ner:'net',nett:'net',orgg:'org'};
+function lev(a,b){if(a===b)return 0;var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;
+ for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1),(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])?d[i-2][j-2]+1:1e9);return d[m][n];}
+function fixDomain(dom){if(POP.indexOf(dom)>=0)return null;var best=null,bd=9;
+ POP.forEach(function(p){var x=lev(dom,p);if(x<bd){bd=x;best=p;}});
+ if(best&&bd<=2&&dom.length>3)return best;
+ var parts=dom.split('.'),tl=parts[parts.length-1];
+ if(parts.length>1&&TLD[tl]&&!(tl==='co'&&parts.length>2)){parts[parts.length-1]=TLD[tl];var f=parts.join('.');return f!==dom?f:null;}
+ return null;}
+function valid(v){return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)&&!/\.\./.test(v)&&!/@\.|\.@|^\./.test(v);}
+function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+function set(v){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.focus();}
+function render(final){
+ var v=el.value,c=v.replace(/\s+/g,'');if(c!==v){el.value=c;v=c;}
+ el.setCustomValidity('');box.innerHTML='';if(!v)return;
+ var at=v.indexOf('@');
+ if(at>0&&!final){var local=v.slice(0,at),dom=v.slice(at+1).toLowerCase();
+  if(dom.indexOf('.')<0){var list=SHOW.filter(function(d){return d.indexOf(dom)===0;});
+   list.slice(0,dom?3:5).forEach(function(d){var b=document.createElement('button');b.type='button';b.className='em-chip';b.textContent='@'+d;
+    b.addEventListener('mousedown',function(e){e.preventDefault();});b.addEventListener('click',function(){set(local+'@'+d);render(true);});box.appendChild(b);});
+   return;}}
+ if(!final)return;
+ if(at>0){var lp=v.slice(0,at),dm=v.slice(at+1).toLowerCase(),f=fixDomain(dm);
+  if(f){var s=lp+'@'+f;box.innerHTML='<span class="em-fix">'+tx('dym')+' <button type="button" class="em-sug"><b>'+esc(s)+'</b></button>?</span>';
+   var sb=box.querySelector('.em-sug');sb.style.cssText='background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer';
+   sb.addEventListener('mousedown',function(e){e.preventDefault();});sb.addEventListener('click',function(){set(s);render(true);});return;}}
+ if(valid(v)){box.innerHTML='<span class="em-ok">'+tx('reply')+': <b>'+esc(v)+'</b></span>';}
+ else{el.setCustomValidity(tx('bad'));box.innerHTML='<span class="em-fix">'+tx('bad')+'</span>';}
+}
+/* telefon: en az 10 rakam (ABD 10 hane; yurt disi numaralar da kabul) */
+var ph=document.getElementById('f-phone');var PL={en:'Please enter a valid phone number (at least 10 digits).',es:'Introduce un número de teléfono válido (al menos 10 dígitos).',de:'Bitte gib eine gültige Telefonnummer ein (mindestens 10 Ziffern).'};
+if(ph){var chk=function(){var d=ph.value.replace(/\D/g,'');var l=(typeof currentLang!=='undefined'&&PL[currentLang])?currentLang:'en';ph.setCustomValidity(ph.value&&(d.length<10||d.length>15)?PL[l]:'');};
+ ph.addEventListener('input',chk);ph.addEventListener('blur',chk);ph.addEventListener('invalid',chk);}
+el.addEventListener('input',function(){render(false);});
+el.addEventListener('blur',function(){render(true);});
+el.addEventListener('invalid',function(){render(true);});
 })();
 </script>
 </body>
