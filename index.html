@@ -1974,15 +1974,19 @@ var JE=659.3,JG=784,JC=523.3,JD=587.3,JF=698.5,JB=[[JE,1],[JE,1],[JE,2],[JE,1],[
 /* Noel Baba ucarken muzik kutusu Jingle Bells (kamu mali, 1857) dongude calar */
 function sleighSound(){if(!flying||!AC())return;if(ctx.state==='suspended')ctx.resume();if(jT)return;
  mbG=ctx.createGain();mbG.gain.value=1;mbG.connect(ctx.destination);
- var pass=function(){if(!flying){return;}if(ctx.state!=='running'||document.hidden){jT=setTimeout(pass,400);return;}
+ var pass=function(){if(!flying){return;}if(Date.now()-flyT>21000){sleighStop();return;}if(ctx.state!=='running'||document.hidden){jT=setTimeout(pass,400);return;}
   var t=ctx.currentTime+.06,t0=t;JB.forEach(function(x){musicBox(t,x[0]*2,.08);t+=x[1]*.22;});jT=setTimeout(pass,(t-t0+.44)*1000);};
  jT=setTimeout(pass,0);}
-function sleighStop(){flying=false;if(jT){clearTimeout(jT);jT=null;}if(mbG&&ctx){mbG.gain.setTargetAtTime(0,ctx.currentTime,.25);}}
+var flyT=0;
+function sleighStop(now){flying=false;if(jT){clearTimeout(jT);jT=null;}if(mbG&&ctx){if(now){mbG.gain.cancelScheduledValues(ctx.currentTime);mbG.gain.setValueAtTime(0,ctx.currentTime);}else mbG.gain.setTargetAtTime(0,ctx.currentTime,.25);}}
+/* Sayfadan cikinca (baska uygulama/sekme) ses ANINDA tamamen kesilir ve kizak bir daha calmaz */
+function leave(){sleighStop(true);if(ctx&&ctx.state==='running'){try{ctx.suspend();}catch(e){}}var k=document.querySelector('.xmas-sleigh');if(k)k.remove();}
+document.addEventListener('visibilitychange',function(){if(document.hidden)leave();});addEventListener('pagehide',leave);addEventListener('blur',function(){if(flying)leave();});
 if(!RM){
  var sl=document.createElement('div');sl.className='xmas-sleigh';sl.setAttribute('aria-hidden','true');
  sl.innerHTML='<div class="xs-in"><img src="noel-kizak.webp" alt="" width="720" height="318" decoding="async"></div>';
  document.body.appendChild(sl);
- var sImg=sl.querySelector('img'),sGo=function(){setTimeout(function(){flying=true;sl.classList.add('go');sleighSound();},1800);};
+ var sImg=sl.querySelector('img'),sGo=function(){setTimeout(function(){if(document.hidden)return;flying=true;flyT=Date.now();sl.classList.add('go');sleighSound();setTimeout(function(){if(flying){sleighStop();sl.remove();}},21500);},1800);};
  if(sImg.complete)sGo();else{sImg.onload=sGo;sImg.onerror=function(){sl.remove();};}
  sl.addEventListener('animationend',function(e){if(e.target!==sl)return;if(sl.classList.contains('go')){sl.classList.remove('go');void sl.offsetWidth;sl.classList.add('back');}
   else{sleighStop();sl.remove();}});
@@ -1996,7 +2000,7 @@ function bell(t,f,v){var o,gn,parts=[[1,1],[2.76,.45],[5.4,.22],[8.9,.1]];parts.
  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v*p[1],t+.005);gn.gain.exponentialRampToValueAtTime(.0001,t+1.2/p[0]+.25);o.connect(gn);gn.connect(ctx.destination);o.start(t);o.stop(t+1.6);});}
 function jingle(t,v){var n=ctx.sampleRate*.08,buf=ctx.createBuffer(1,n,ctx.sampleRate),dd=buf.getChannelData(0);for(var i=0;i<n;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
  var src=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),gn=ctx.createGain();hp.type='highpass';hp.frequency.value=6000;gn.gain.value=v||.18;src.buffer=buf;src.connect(hp);hp.connect(gn);gn.connect(ctx.destination);src.start(t);}
-b.addEventListener('click',function(){if(playing)return;if(!AC())return;
+b.addEventListener('click',function(){if(playing)return;if(!AC())return;if(ctx.state==='suspended')ctx.resume();
  if(ctx.state==='suspended')ctx.resume();playing=true;b.classList.add('ring');
  var E=659.3,G=784,C=523.3,D=587.3,q=.24,t=ctx.currentTime+.05;
  var mel=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4]];
