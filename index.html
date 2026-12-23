@@ -1532,7 +1532,12 @@ nav.menu a{white-space:nowrap;}
     var imgA=inn.querySelector('img:not(.cu-before)');
     var sets=[['cover-before.jpg','cover-after.jpg'],['cover2-before.jpg','cover2-after.jpg'],['cover3-before.jpg','cover3-after.jpg']];
     var idx=0, busy=false, pre=false, ths=pick.querySelectorAll('.cu-th');
-    function preload(){ if(pre) return; pre=true; sets.forEach(function(p){ p.forEach(function(u){ var i=new Image(); i.src=u; }); }); }
+    /* On yukleme: 4 buyuk fotoyu ayni anda degil, sayfa bosken ve kaydirma durmusken TEK TEK indir+coz (SSS'de takilmayi onler) */
+    var lastSc=0; addEventListener('scroll',function(){ lastSc=Date.now(); },{passive:true});
+    var ric=window.requestIdleCallback||function(f){ return setTimeout(function(){ f({timeRemaining:function(){return 50;}}); },200); };
+    function preload(){ if(pre) return; pre=true; var q=[]; sets.slice(1).forEach(function(p){ q.push(p[0],p[1]); });
+      (function next(){ if(!q.length) return; ric(function(){ if(Date.now()-lastSc<400){ setTimeout(next,450); return; }
+        var i=new Image(); i.decoding='async'; i.src=q.shift(); (i.decode?i.decode():Promise.resolve()).then(function(){ setTimeout(next,150); },function(){ setTimeout(next,150); }); },{timeout:4000}); })(); }
     function show(n){
       n=(n+sets.length)%sets.length; if(n===idx||busy) return; busy=true; preload();
       var a=new Image(), b=new Image(), ready=0;
@@ -1620,7 +1625,9 @@ nav.menu a{white-space:nowrap;}
       var isC = i===center; it.classList.toggle('act', isC && settled); it.setAttribute('aria-hidden', isC?'false':'true');
       var v=it.querySelector('video');
       if(isC && settled && inView && !lbOpen()){ visibleVideos.add(v); lazyLoadVideo(v,true); if(v.paused) v.play().catch(function(){}); }
-      else { visibleVideos.delete(v); if(!v.paused) v.pause(); }
+      else { visibleVideos.delete(v); if(!v.paused) v.pause();
+        /* Merkezden uzaklasan videoyu hafizadan at (12 video birden bellekte kalip ekran kartini yormasin); kapak resmi gorunur */
+        if(a>=2 && v.dataset.lazyLoaded){ var so=v.querySelector('source[data-src]'); if(so){ so.removeAttribute('src'); delete v.dataset.lazyLoaded; try{ v.load(); }catch(e){} } } }
     });
     dots.forEach(function(d,i){ d.classList.toggle('active', i===center); }); if(window.ambSet) window.ambSet(items[center]);
   }
